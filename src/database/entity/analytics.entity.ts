@@ -1,7 +1,8 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Index, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { Task } from './task.entity';
 
-@Entity()
+@Entity('analytics')
+@Index(['startDate', 'endDate'])
 export class Analytics {
   @PrimaryGeneratedColumn()
   id: number;

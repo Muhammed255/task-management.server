@@ -1,6 +1,6 @@
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
-@Entity()
+@Entity('premium_features')
 export class PremiumFeature {
   @PrimaryGeneratedColumn()
   id: number;

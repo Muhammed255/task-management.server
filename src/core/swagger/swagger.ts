@@ -12,8 +12,12 @@ export function createDocument(app: INestApplication): OpenAPIObject {
   const builder = new DocumentBuilder()
     .setTitle(SWAGGER_CONFIG.title)
     .setDescription(SWAGGER_CONFIG.description)
-    .addBearerAuth({in:'header', type: 'http', scheme: 'bearer', bearerFormat: 'JWT' }, 'access-token')
-    .addBasicAuth({in:'header', type: 'http' },'basic-auth')
+    .addBearerAuth({
+      in: 'header',
+      type: 'http',
+      scheme: 'bearer',
+      bearerFormat: 'JWT',
+    }, 'access-token')
     .setVersion(SWAGGER_CONFIG.version);
   for (const tag of SWAGGER_CONFIG.tags) {
     builder.addTag(tag);

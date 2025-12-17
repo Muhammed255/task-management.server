@@ -1,7 +1,7 @@
 import { Column, Entity } from 'typeorm';
 import { FreePlan } from './free-plan.entity';
 
-@Entity()
+@Entity('premium_plans')
 export class PremiumPlan extends FreePlan {
   @Column({ type: 'boolean' })
   advancedAnalytics: boolean;
